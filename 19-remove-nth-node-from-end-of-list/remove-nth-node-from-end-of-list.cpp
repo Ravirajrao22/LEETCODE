@@ -18,10 +18,7 @@ public:
             c++;
             temp = temp->next;
         }
-        if (c==1 && n==1){
-            
-            return head->next;
-        }
+      
 
         if (c==n){
             
