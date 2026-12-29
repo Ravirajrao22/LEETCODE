@@ -1,21 +1,21 @@
 class Solution {
 public:
     int maxArea(vector<int>& height) {
-        int n = height.size()-1;
-        int s = 0;
-        int e = height.size()-1;
-        int ans = 0;
-        while(s<e){
-            int ans2 = min(height[s],height[e])*n;
-            ans = max(ans,ans2);
-            n--;
-            if(height[s]<height[e]){
-                s++;
+        int area = 0;
+        int j= height.size()-1;
+        int i =0;
+
+        while(i<j){
+            int k = min(height[i],height[j]);
+            area=max(area,k*(j-i));
+            if(height[i]<height[j]){
+                i++;
             }
             else{
-                e--;
+                j--;
             }
         }
-        return ans;
+        return area;
+        
     }
 };
