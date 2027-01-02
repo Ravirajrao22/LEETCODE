@@ -9,17 +9,17 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        unordered_map<ListNode*,int> mp;
+        ListNode*  temp = head;
+        ListNode* temp2 = head;
 
-        ListNode* temp = head;
-        while(temp!=NULL){
-            if(mp[temp]>0){
+
+        
+        while(temp!=NULL && temp2!=NULL && temp2->next!=NULL){
+            temp = temp->next;
+            temp2 = temp2->next->next;
+            if(temp==temp2){
                 return true;
             }
-
-            mp[temp]++;
-            temp=temp->next;
-            
         }
         return false;
     }
